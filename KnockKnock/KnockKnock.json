@@ -1,0 +1,15 @@
+{
+  "Author": "Auxie",
+  "Name": "Knock Knock!",
+  "InternalName": "KnockKnock",
+  "Punchline": "A doorbell for your estate",
+  "Description": "Whitelisted friends send you a tell with a set phrase and your private estate opens to visitors for a few seconds, then closes again. Only people on your own list can ring, and the door always closes when the plugin is paused, turned off or unloaded.",
+  "RepoUrl": "https://github.com/auxee/KnockKnock",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "housing",
+    "estate",
+    "doorbell",
+    "tell"
+  ]
+}

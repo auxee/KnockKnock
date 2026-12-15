@@ -1,0 +1,12 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <AssemblyName>KnockKnock</AssemblyName>
+    <RootNamespace>KnockKnock</RootNamespace>
+    <Version>0.1.0.0</Version>
+    <Description>A doorbell for your estate: whitelisted friends send a tell and your private estate opens for a few seconds.</Description>
+    <Authors>Auxie</Authors>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+</Project>

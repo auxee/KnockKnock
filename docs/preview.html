@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knock Knock! window preview</title>
+<style>
+  :root {
+    --night: rgba(23, 21, 31, 0.97);
+    --card: #221F2E;
+    --card-hover: #2C283B;
+    --field: #1C1A27;
+    --line: #353049;
+    --row: rgba(255, 255, 255, 0.03);
+    --ink: #EFE9DD;
+    --dim: #948DA8;
+    --brass: #E9B44C;
+    --on-brass: #241A08;
+    --glow: rgba(233, 180, 76, 0.28);
+    --sky: #7FB2EE;
+    --coral: #EF7A6B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px;
+    min-height: 100vh;
+    background: repeating-linear-gradient(135deg, #3a4150 0 22px, #363c4a 22px 44px);
+    font: 14px/1.35 "Noto Sans", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  figure { margin: 0; }
+  figcaption { color: #cfd3dc; font-size: 12px; margin-bottom: 8px; }
+  .win {
+    width: 380px;
+    background: var(--night);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+  .grow { flex: 1; }
+  .title { color: var(--brass); }
+  .muted { color: var(--dim); }
+  .coral { color: var(--coral); }
+  .switch {
+    width: 36px; height: 20px; border-radius: 10px; background: var(--line); position: relative;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
+  }
+  .switch.on { background: var(--brass); }
+  .switch.on::after { left: 19px; background: var(--on-brass); }
+  .x {
+    width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; color: var(--dim);
+  }
+  .x svg { width: 10px; height: 10px; }
+  .x:hover { background: rgba(239, 122, 107, 0.16); color: var(--coral); }
+  .status {
+    background: var(--card); border-radius: 10px; padding: 12px; margin-top: 4px; position: relative;
+  }
+  .status.open { box-shadow: inset 0 0 0 1.5px var(--glow); }
+  .status .line1 { display: flex; align-items: center; gap: 0; min-height: 19px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; margin: 0 7px 0 0; flex: none; }
+  .status .detail { margin: 4px 0 0 16px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { height: 5px; border-radius: 3px; background: var(--field); margin-top: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 64%; background: var(--brass); border-radius: 3px; }
+  .btn {
+    background: var(--card); color: var(--ink); border-radius: 8px; padding: 5px 9px; line-height: 18px; white-space: nowrap;
+  }
+  .btn.brass { background: var(--brass); color: var(--on-brass); }
+  .btn.quiet { background: transparent; color: var(--dim); }
+  .status .btn { position: absolute; right: 12px; top: 7px; }
+  .section { margin-top: 13px; }
+  .entry { display: flex; align-items: center; min-height: 28px; border-radius: 7px; padding-left: 8px; margin-top: 2px; }
+  .entry.alt { background: var(--row); }
+  .entry.lit { background: var(--glow); }
+  .entry .name { width: calc(56% - 8px); }
+  .entry .world { flex: 1; color: var(--dim); }
+  .add { display: flex; gap: 8px; margin-top: 7px; }
+  .field {
+    background: var(--field); border-radius: 8px; padding: 5px 9px; line-height: 18px; color: var(--dim); white-space: nowrap; overflow: hidden;
+  }
+  .field.name { flex: 0 0 56%; }
+  .field.world { flex: 1; }
+  .field.filled { color: var(--ink); }
+  .empty {
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px; text-align: center; margin-top: 2px;
+  }
+  .header {
+    background: var(--card); border-radius: 8px; padding: 5px 9px; display: flex; align-items: center; gap: 8px; line-height: 18px;
+  }
+  .header .caret { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--ink); }
+  .set { display: flex; align-items: center; min-height: 28px; margin-top: 7px; }
+  .set .label { width: 92px; color: var(--dim); }
+  .num { display: flex; gap: 2px; width: 96px; margin-right: 8px; }
+  .num .field { flex: 1; color: var(--ink); }
+  .num .step { background: var(--card); border-radius: 8px; width: 28px; text-align: center; line-height: 28px; }
+  .check { display: flex; align-items: center; gap: 6px; margin-top: 7px; min-height: 28px; }
+  .box { width: 28px; height: 28px; border-radius: 8px; background: var(--field); display: grid; place-items: center; flex: none; }
+  .box.on::after { content: ""; width: 12px; height: 7px; border-left: 2.5px solid var(--brass); border-bottom: 2.5px solid var(--brass); transform: translate(0, -2px) rotate(-45deg); }
+  .hint { color: var(--dim); margin: 2px 0 0 34px; }
+  .log { display: flex; gap: 0; margin-top: 7px; align-items: flex-start; }
+  .log .time { color: var(--dim); width: 64px; flex: none; }
+  .log .tdot { width: 6px; height: 6px; border-radius: 50%; margin: 7px 12px 0 0; flex: none; }
+</style>
+</head>
+<body>
+
+<figure>
+  <figcaption>Door open, countdown running (380 px wide)</figcaption>
+  <div class="win">
+    <div class="row">
+      <svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true">
+        <rect x="0.7" y="0.7" width="12.6" height="18.6" rx="3" fill="rgba(233,180,76,0.28)" stroke="#E9B44C" stroke-width="1.4"/>
+        <polygon points="2,2 6,5 6,15 2,18" fill="#E9B44C"/>
+      </svg>
+      <span class="title" style="margin-left:2px">Knock Knock!</span>
+      <span class="grow"></span>
+      <span>On</span>
+      <span class="switch on"></span>
+      <span class="x"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M1 9L9 1" stroke="currentColor" stroke-width="1.6"/></svg></span>
+    </div>
+
+    <div class="status open">
+      <div class="line1"><span class="dot" style="background:var(--brass)"></span><span>Open&nbsp; 3.2s</span></div>
+      <div class="detail">Let in by Alys Stone</div>
+      <div class="bar"><i></i></div>
+      <span class="btn brass">Close now</span>
+    </div>
+
+    <div class="section row">
+      <span>Whitelist</span><span class="muted">3</span>
+      <span class="grow"></span>
+      <span class="btn">Target</span><span class="btn">Nearby</span>
+    </div>
+    <div class="entry lit"><span class="name">Alys Stone</span><span class="world">Twintania</span><span class="x"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M1 9L9 1" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+    <div class="entry"><span class="name">Brin Vale</span><span class="world">Cerberus</span><span class="x"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M1 9L9 1" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+    <div class="entry alt"><span class="name">Mira Oakhart</span><span class="world">Twintania</span><span class="x"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M1 9L9 1" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+    <div class="add">
+      <span class="field name">Character name</span>
+      <span class="field world">Home world</span>
+      <span class="btn brass">Add</span>
+    </div>
+
+    <div class="section header"><span class="caret"></span><span>Settings</span></div>
+    <div class="set"><span class="label">Phrase</span><span class="field filled grow">knock knock!</span></div>
+    <div class="set"><span class="label">Open for</span><span class="num"><span class="field">5</span><span class="step">-</span><span class="step">+</span></span><span class="muted">seconds (3-30)</span></div>
+    <div class="set"><span class="label">Cooldown</span><span class="num"><span class="field">30</span><span class="step">-</span><span class="step">+</span></span><span class="muted">seconds per person</span></div>
+    <div class="check"><span class="box on"></span><span>Keep friend teleport on</span></div>
+    <div class="hint">Sent with every open and close. When closed, entry is always off.</div>
+    <div class="check"><span class="box"></span><span>Trust tells that show my world</span></div>
+    <div class="hint">Only for visitors whose tells show your world. A stranger with the same name on your world could then knock.</div>
+
+    <div class="section row">
+      <span>Recent</span><span class="muted">4</span>
+      <span class="grow"></span>
+      <span class="btn quiet">Clear</span>
+    </div>
+    <div class="log"><span class="time">21:04:13</span><span class="tdot" style="background:var(--brass)"></span><span>Opened for Alys Stone for 5s</span></div>
+    <div class="log"><span class="time">21:03:40</span><span class="tdot" style="background:var(--dim)"></span><span>Some Stranger is not on the list</span></div>
+    <div class="log"><span class="time">20:58:02</span><span class="tdot" style="background:var(--sky)"></span><span>Closed on time</span></div>
+    <div class="log"><span class="time">20:57:57</span><span class="tdot" style="background:var(--brass)"></span><span>Opened for Brin Vale for 5s</span></div>
+  </div>
+</figure>
+
+<figure>
+  <figcaption>First run: switched off, nobody on the list</figcaption>
+  <div class="win">
+    <div class="row">
+      <svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true">
+        <rect x="2" y="2" width="10" height="16" rx="2" fill="#221F2E"/>
+        <rect x="0.7" y="0.7" width="12.6" height="18.6" rx="3" fill="none" stroke="#948DA8" stroke-width="1.4"/>
+        <circle cx="10" cy="11" r="1.8" fill="#E9B44C"/>
+      </svg>
+      <span class="title" style="margin-left:2px">Knock Knock!</span>
+      <span class="grow"></span>
+      <span class="muted">Off</span>
+      <span class="switch"></span>
+      <span class="x"><svg viewBox="0 0 10 10"><path d="M1 1L9 9M1 9L9 1" stroke="currentColor" stroke-width="1.6"/></svg></span>
+    </div>
+
+    <div class="status">
+      <div class="line1"><span class="dot" style="background:var(--dim)"></span><span>Off</span></div>
+      <div class="detail">Switch on to answer knocks</div>
+    </div>
+
+    <div class="section row">
+      <span>Whitelist</span><span class="muted">0</span>
+      <span class="grow"></span>
+      <span class="btn">Target</span><span class="btn">Nearby</span>
+    </div>
+    <div class="empty">
+      <div>Nobody can knock yet.</div>
+      <div class="muted">Add your target, someone nearby, or type a name.</div>
+    </div>
+    <div class="add">
+      <span class="field name filled">Alys Stone</span>
+      <span class="field world filled">Twintaina</span>
+      <span class="btn brass">Add</span>
+    </div>
+    <div class="coral" style="margin-top:7px">Unknown world. Did you mean Twintania?</div>
+
+    <div class="section header"><span class="caret" style="transform:rotate(-90deg)"></span><span>Settings</span></div>
+
+    <div class="section row">
+      <span>Recent</span><span class="muted">0</span>
+    </div>
+    <div class="muted" style="margin-top:7px">Nothing yet. Knocks show up here.</div>
+  </div>
+</figure>
+
+</body>
+</html>
