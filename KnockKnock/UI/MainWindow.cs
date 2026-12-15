@@ -76,7 +76,7 @@ public sealed class MainWindow : Window
 
         ImGui.SetCursorScreenPos(start + new Vector2(24f * scale, 0f));
         ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(Look.Brass, "Knock Knock!");
+        ImGui.TextColored(Look.Accent, "Knock Knock!");
 
         var armed = config.Armed;
         var label = armed ? "On" : "Off";
@@ -143,14 +143,14 @@ public sealed class MainWindow : Window
             var fill = barSize.X * doorbell.RemainingFraction(now);
             if (fill > 0.5f)
             {
-                draw.AddRectFilled(barTop, barTop + new Vector2(fill, barSize.Y), Look.U32(Look.Brass), barSize.Y / 2f);
+                draw.AddRectFilled(barTop, barTop + new Vector2(fill, barSize.Y), Look.U32(Look.Accent), barSize.Y / 2f);
             }
         }
 
         if (button is not null)
         {
             ImGui.SetCursorScreenPos(new Vector2(top.X + width - pad - Look.ButtonWidth(button), top.Y + pad - ((frame - line) / 2f)));
-            var clicked = state == DoorState.Open ? Look.BrassButton(button + "##kkCloseNow") : ImGui.Button(button + "##kkCloseNow");
+            var clicked = state == DoorState.Open ? Look.AccentButton(button + "##kkCloseNow") : ImGui.Button(button + "##kkCloseNow");
             if (clicked)
             {
                 doorbell.CloseNow(DateTime.UtcNow, "Closed by hand");
@@ -166,7 +166,7 @@ public sealed class MainWindow : Window
         switch (doorbell.State)
         {
             case DoorState.Open:
-                return ($"Open  {doorbell.Remaining(now).TotalSeconds:0.0}s", $"Let in by {doorbell.OpenedFor}", Look.Brass, Look.Dim);
+                return ($"Open  {doorbell.Remaining(now).TotalSeconds:0.0}s", $"Let in by {doorbell.OpenedFor}", Look.Accent, Look.Dim);
             case DoorState.Closing:
                 return ("Closing...", $"Close failed, retrying ({doorbell.CloseAttempts}/{Doorbell.CloseAttemptLimit})", Look.Coral, Look.Coral);
             case DoorState.Fault:
@@ -338,7 +338,7 @@ public sealed class MainWindow : Window
         ImGui.SetNextItemWidth(fields - nameWidth);
         submit |= ImGui.InputTextWithHint("##kkWorld", "Home world", ref worldInput, 24, ImGuiInputTextFlags.EnterReturnsTrue);
         ImGui.SameLine();
-        submit |= Look.BrassButton("Add##kkAdd");
+        submit |= Look.AccentButton("Add##kkAdd");
 
         if (submit)
         {
@@ -492,7 +492,7 @@ public sealed class MainWindow : Window
 
     private static Vector4 KindColor(ActivityKind kind) => kind switch
     {
-        ActivityKind.Opened => Look.Brass,
+        ActivityKind.Opened => Look.Accent,
         ActivityKind.Closed => Look.Sky,
         ActivityKind.Error => Look.Coral,
         _ => Look.Dim,

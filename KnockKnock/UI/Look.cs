@@ -15,11 +15,11 @@ internal static class Look
     public static readonly Vector4 RowTint = Rgb(0xFF, 0xFF, 0xFF, 0.03f);
     public static readonly Vector4 Ink = Rgb(0xEF, 0xE9, 0xDD);
     public static readonly Vector4 Dim = Rgb(0x94, 0x8D, 0xA8);
-    public static readonly Vector4 Brass = Rgb(0xE9, 0xB4, 0x4C);
-    public static readonly Vector4 BrassHover = Rgb(0xF2, 0xC7, 0x70);
-    public static readonly Vector4 BrassPress = Rgb(0xC9, 0x95, 0x2F);
-    public static readonly Vector4 OnBrass = Rgb(0x24, 0x1A, 0x08);
-    public static readonly Vector4 Glow = Rgb(0xE9, 0xB4, 0x4C, 0.28f);
+    public static readonly Vector4 Accent = Rgb(0x8F, 0xD6, 0xFF);
+    public static readonly Vector4 AccentHover = Rgb(0xB0, 0xE3, 0xFF);
+    public static readonly Vector4 AccentPress = Rgb(0x62, 0xBC, 0xEF);
+    public static readonly Vector4 OnAccent = Rgb(0x0A, 0x1E, 0x2C);
+    public static readonly Vector4 Glow = Rgb(0x8F, 0xD6, 0xFF, 0.28f);
     public static readonly Vector4 Sky = Rgb(0x7F, 0xB2, 0xEE);
     public static readonly Vector4 Coral = Rgb(0xEF, 0x7A, 0x6B);
 
@@ -46,9 +46,9 @@ internal static class Look
             (ImGuiCol.Header, Card),
             (ImGuiCol.HeaderHovered, CardHover),
             (ImGuiCol.HeaderActive, CardPress),
-            (ImGuiCol.CheckMark, Brass),
-            (ImGuiCol.SliderGrab, Brass),
-            (ImGuiCol.SliderGrabActive, BrassPress),
+            (ImGuiCol.CheckMark, Accent),
+            (ImGuiCol.SliderGrab, Accent),
+            (ImGuiCol.SliderGrabActive, AccentPress),
             (ImGuiCol.Separator, Line),
             (ImGuiCol.ScrollbarBg, Vector4.Zero),
             (ImGuiCol.ScrollbarGrab, Line),
@@ -95,11 +95,11 @@ internal static class Look
 
         var hovered = ImGui.IsItemHovered();
         var draw = ImGui.GetWindowDrawList();
-        var track = value ? (hovered ? BrassHover : Brass) : (hovered ? CardPress : Line);
+        var track = value ? (hovered ? AccentHover : Accent) : (hovered ? CardPress : Line);
         draw.AddRectFilled(start, start + size, U32(track), size.Y / 2f);
         var radius = (size.Y / 2f) - (3f * scale);
         var knobX = value ? start.X + size.X - (size.Y / 2f) : start.X + (size.Y / 2f);
-        draw.AddCircleFilled(new Vector2(knobX, start.Y + (size.Y / 2f)), radius, U32(value ? OnBrass : Ink));
+        draw.AddCircleFilled(new Vector2(knobX, start.Y + (size.Y / 2f)), radius, U32(value ? OnAccent : Ink));
         return clicked;
     }
 
@@ -123,12 +123,12 @@ internal static class Look
         return clicked;
     }
 
-    public static bool BrassButton(string label)
+    public static bool AccentButton(string label)
     {
-        ImGui.PushStyleColor(ImGuiCol.Button, Brass);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, BrassHover);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, BrassPress);
-        ImGui.PushStyleColor(ImGuiCol.Text, OnBrass);
+        ImGui.PushStyleColor(ImGuiCol.Button, Accent);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, AccentHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, AccentPress);
+        ImGui.PushStyleColor(ImGuiCol.Text, OnAccent);
         var clicked = ImGui.Button(label);
         ImGui.PopStyleColor(4);
         return clicked;
@@ -163,15 +163,15 @@ internal static class Look
                 new Vector2(swing, topLeft.Y + (inset * 2.5f)),
                 new Vector2(swing, bottomRight.Y - (inset * 2.5f)),
                 new Vector2(hinge, bottomRight.Y - inset),
-                U32(Brass));
+                U32(Accent));
         }
         else
         {
             draw.AddRectFilled(topLeft + new Vector2(inset), bottomRight - new Vector2(inset), U32(Card), 2f * scale);
-            draw.AddCircleFilled(new Vector2(bottomRight.X - (width * 0.28f), topLeft.Y + (height * 0.55f)), 1.8f * scale, U32(Brass));
+            draw.AddCircleFilled(new Vector2(bottomRight.X - (width * 0.28f), topLeft.Y + (height * 0.55f)), 1.8f * scale, U32(Accent));
         }
 
-        draw.AddRect(topLeft, bottomRight, U32(open ? Brass : Dim), 3f * scale, ImDrawFlags.None, 1.4f * scale);
+        draw.AddRect(topLeft, bottomRight, U32(open ? Accent : Dim), 3f * scale, ImDrawFlags.None, 1.4f * scale);
     }
 
     public static string Fit(string text, float width)

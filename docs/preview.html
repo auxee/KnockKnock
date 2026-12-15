@@ -14,9 +14,9 @@
     --row: rgba(255, 255, 255, 0.03);
     --ink: #EFE9DD;
     --dim: #948DA8;
-    --brass: #E9B44C;
-    --on-brass: #241A08;
-    --glow: rgba(233, 180, 76, 0.28);
+    --accent: #8FD6FF;
+    --on-accent: #0A1E2C;
+    --glow: rgba(143, 214, 255, 0.28);
     --sky: #7FB2EE;
     --coral: #EF7A6B;
   }
@@ -45,7 +45,7 @@
   }
   .row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
   .grow { flex: 1; }
-  .title { color: var(--brass); }
+  .title { color: var(--accent); }
   .muted { color: var(--dim); }
   .coral { color: var(--coral); }
   .switch {
@@ -54,8 +54,8 @@
   .switch::after {
     content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
   }
-  .switch.on { background: var(--brass); }
-  .switch.on::after { left: 19px; background: var(--on-brass); }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { left: 19px; background: var(--on-accent); }
   .x {
     width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; color: var(--dim);
   }
@@ -69,11 +69,11 @@
   .dot { width: 9px; height: 9px; border-radius: 50%; margin: 0 7px 0 0; flex: none; }
   .status .detail { margin: 4px 0 0 16px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bar { height: 5px; border-radius: 3px; background: var(--field); margin-top: 8px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 64%; background: var(--brass); border-radius: 3px; }
+  .bar > i { display: block; height: 100%; width: 64%; background: var(--accent); border-radius: 3px; }
   .btn {
     background: var(--card); color: var(--ink); border-radius: 8px; padding: 5px 9px; line-height: 18px; white-space: nowrap;
   }
-  .btn.brass { background: var(--brass); color: var(--on-brass); }
+  .btn.accent { background: var(--accent); color: var(--on-accent); }
   .btn.quiet { background: transparent; color: var(--dim); }
   .status .btn { position: absolute; right: 12px; top: 7px; }
   .section { margin-top: 13px; }
@@ -103,7 +103,7 @@
   .num .step { background: var(--card); border-radius: 8px; width: 28px; text-align: center; line-height: 28px; }
   .check { display: flex; align-items: center; gap: 6px; margin-top: 7px; min-height: 28px; }
   .box { width: 28px; height: 28px; border-radius: 8px; background: var(--field); display: grid; place-items: center; flex: none; }
-  .box.on::after { content: ""; width: 12px; height: 7px; border-left: 2.5px solid var(--brass); border-bottom: 2.5px solid var(--brass); transform: translate(0, -2px) rotate(-45deg); }
+  .box.on::after { content: ""; width: 12px; height: 7px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: translate(0, -2px) rotate(-45deg); }
   .hint { color: var(--dim); margin: 2px 0 0 34px; }
   .log { display: flex; gap: 0; margin-top: 7px; align-items: flex-start; }
   .log .time { color: var(--dim); width: 64px; flex: none; }
@@ -117,8 +117,8 @@
   <div class="win">
     <div class="row">
       <svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true">
-        <rect x="0.7" y="0.7" width="12.6" height="18.6" rx="3" fill="rgba(233,180,76,0.28)" stroke="#E9B44C" stroke-width="1.4"/>
-        <polygon points="2,2 6,5 6,15 2,18" fill="#E9B44C"/>
+        <rect x="0.7" y="0.7" width="12.6" height="18.6" rx="3" fill="rgba(143,214,255,0.28)" stroke="#8FD6FF" stroke-width="1.4"/>
+        <polygon points="2,2 6,5 6,15 2,18" fill="#8FD6FF"/>
       </svg>
       <span class="title" style="margin-left:2px">Knock Knock!</span>
       <span class="grow"></span>
@@ -128,10 +128,10 @@
     </div>
 
     <div class="status open">
-      <div class="line1"><span class="dot" style="background:var(--brass)"></span><span>Open&nbsp; 3.2s</span></div>
+      <div class="line1"><span class="dot" style="background:var(--accent)"></span><span>Open&nbsp; 3.2s</span></div>
       <div class="detail">Let in by Alys Stone</div>
       <div class="bar"><i></i></div>
-      <span class="btn brass">Close now</span>
+      <span class="btn accent">Close now</span>
     </div>
 
     <div class="section row">
@@ -145,7 +145,7 @@
     <div class="add">
       <span class="field name">Character name</span>
       <span class="field world">Home world</span>
-      <span class="btn brass">Add</span>
+      <span class="btn accent">Add</span>
     </div>
 
     <div class="section header"><span class="caret"></span><span>Settings</span></div>
@@ -162,10 +162,10 @@
       <span class="grow"></span>
       <span class="btn quiet">Clear</span>
     </div>
-    <div class="log"><span class="time">21:04:13</span><span class="tdot" style="background:var(--brass)"></span><span>Opened for Alys Stone for 5s</span></div>
+    <div class="log"><span class="time">21:04:13</span><span class="tdot" style="background:var(--accent)"></span><span>Opened for Alys Stone for 5s</span></div>
     <div class="log"><span class="time">21:03:40</span><span class="tdot" style="background:var(--dim)"></span><span>Some Stranger is not on the list</span></div>
     <div class="log"><span class="time">20:58:02</span><span class="tdot" style="background:var(--sky)"></span><span>Closed on time</span></div>
-    <div class="log"><span class="time">20:57:57</span><span class="tdot" style="background:var(--brass)"></span><span>Opened for Brin Vale for 5s</span></div>
+    <div class="log"><span class="time">20:57:57</span><span class="tdot" style="background:var(--accent)"></span><span>Opened for Brin Vale for 5s</span></div>
   </div>
 </figure>
 
@@ -176,7 +176,7 @@
       <svg width="14" height="20" viewBox="0 0 14 20" aria-hidden="true">
         <rect x="2" y="2" width="10" height="16" rx="2" fill="#221F2E"/>
         <rect x="0.7" y="0.7" width="12.6" height="18.6" rx="3" fill="none" stroke="#948DA8" stroke-width="1.4"/>
-        <circle cx="10" cy="11" r="1.8" fill="#E9B44C"/>
+        <circle cx="10" cy="11" r="1.8" fill="#8FD6FF"/>
       </svg>
       <span class="title" style="margin-left:2px">Knock Knock!</span>
       <span class="grow"></span>
@@ -202,7 +202,7 @@
     <div class="add">
       <span class="field name filled">Alys Stone</span>
       <span class="field world filled">Twintaina</span>
-      <span class="btn brass">Add</span>
+      <span class="btn accent">Add</span>
     </div>
     <div class="coral" style="margin-top:7px">Unknown world. Did you mean Twintania?</div>
 
