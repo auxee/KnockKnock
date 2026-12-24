@@ -2,11 +2,17 @@
 
 A doorbell for your personal estate. When someone on your whitelist sends you the tell `knock knock!`, the plugin opens your estate to guests for a few seconds, shows a countdown, then closes it again.
 
-> **Status: private and untested in game.** This repository stays private until every check in [Unverified in game](#unverified-in-game) has been done.
+## Install
+
+In XIVLauncher, open Dalamud Settings -> Experimental -> Custom Plugin Repositories and add:
+
+`https://raw.githubusercontent.com/auxee/AuxDalamudRepo/main/repo.json`
+
+Then install **Knock Knock!** from `/xlplugins`. The [Unverified in game](#unverified-in-game) checklist is kept below for transparency.
 
 ## Read this first
 
-Opening and closing the door is not a client-side trick. The plugin sends the same guest-access request the Estate Settings window sends, and it does so **automatically, in response to a chat message, without a click from you**. Automating server requests like this may conflict with Dalamud's plugin rules and with the Square Enix Terms of Service. Use it knowing that, on your own account. It is not meant for, and should not be submitted to, any public plugin repository.
+Opening and closing the door is not a client-side trick. The plugin sends the same guest-access request the Estate Settings window sends, and it does so **automatically, in response to a chat message, without a click from you**. Automating server requests like this may conflict with Dalamud's plugin rules and with the Square Enix Terms of Service. Use it knowing that, on your own account.
 
 ## What it does
 
@@ -100,7 +106,7 @@ Knocks are ignored, and logged except for a wrong phrase, when:
 
 ## Unverified in game
 
-None of these have been checked in the live game yet:
+These checks have not all been confirmed in the live game yet:
 
 - Command 1118 with `GetOwnedHouseId(PersonalEstate)` actually changes guest access, both while you are at your estate and while you are elsewhere.
 - The Estate Settings guest-access window shows the change.

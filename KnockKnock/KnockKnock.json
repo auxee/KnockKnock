@@ -11,5 +11,6 @@
     "estate",
     "doorbell",
     "tell"
-  ]
+  ],
+  "IconUrl": "https://raw.githubusercontent.com/auxee/KnockKnock/main/plugin_icon.png"
 }
